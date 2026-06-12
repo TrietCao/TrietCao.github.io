@@ -1,0 +1,216 @@
+/* ============================================
+   THEME-70s.CSS — Warm minimalist 70s palette
+   Cream + coral + mustard. Light mode only.
+   ============================================ */
+
+:root {
+  --bg:        #F5F0E6;   /* warm cream — page background */
+  --surface:   #EAE0CC;   /* slightly darker — sidebar bg */
+  --ink:       #2B1810;   /* deep brown — body text */
+  --ink-soft:  #6B5544;   /* medium brown — secondary text */
+  --ink-muted: #8C7560;   /* lighter brown — captions, dates */
+  --accent:    #D97757;   /* warm coral — primary accent */
+  --accent-2:  #C99B3D;   /* mustard — section dividers */
+  --accent-3:  #8B4513;   /* burnt sienna — hover */
+  --rule:      #D4C5A9;   /* tan — borders */
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Lora", "Iowan Old Style", Georgia, serif;
+}
+
+/* ---------- Headings ---------- */
+
+h1, h2, h3,
+.sidebar__name,
+.entry__title {
+  font-family: "DM Serif Display", "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.entry__title {
+  font-weight: 700;
+  font-family: "Lora", Georgia, serif;
+}
+
+/* ---------- Monospace (dates, code) ---------- */
+
+.entry__date,
+.sidebar__role,
+.section__header h2 + .meta,
+.skill-row__label,
+.photo-strip__caption,
+.sidebar__footer .label,
+code {
+  font-family: "JetBrains Mono", "IBM Plex Mono", "Courier New", monospace;
+  color: var(--ink-muted);
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  background-color: var(--surface);
+  border-right: 1px solid var(--rule);
+}
+
+.sidebar__name {
+  color: var(--ink);
+}
+
+.sidebar__role {
+  color: var(--accent-3);
+}
+
+.sidebar__divider {
+  background-color: var(--accent);
+}
+
+.sidebar__nav a {
+  color: var(--ink);
+}
+
+.sidebar__nav a .marker {
+  color: var(--accent);
+}
+
+.sidebar__nav a:hover {
+  background-color: rgba(217, 119, 87, 0.12);
+  color: var(--accent-3);
+}
+
+.sidebar__nav a.is-active {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+.sidebar__nav a.is-active .marker {
+  color: var(--bg);
+}
+
+.sidebar__footer {
+  border-top: 1px solid var(--rule);
+}
+
+.sidebar__footer a {
+  color: var(--ink);
+}
+
+.sidebar__footer a:hover {
+  color: var(--accent);
+}
+
+.sidebar__footer .label {
+  color: var(--accent-3);
+}
+
+/* ---------- Section dividers ---------- */
+
+.section__bar {
+  background-color: var(--accent);
+}
+
+.section:nth-of-type(even) .section__bar {
+  background-color: var(--accent-2);
+}
+
+.section__header h2 {
+  color: var(--ink);
+}
+
+/* ---------- Entries ---------- */
+
+.entry__meta {
+  color: var(--ink-soft);
+}
+
+.entry__date {
+  color: var(--ink-muted);
+}
+
+/* ---------- Bullets ---------- */
+
+ul.bullets li::before {
+  color: var(--accent);
+}
+
+/* ---------- Hero / portrait ---------- */
+
+.hero__portrait {
+  border: 4px solid var(--accent);
+  box-shadow: 8px 8px 0 var(--accent-2);
+}
+
+.page-header .tagline {
+  color: var(--ink-soft);
+}
+
+.hero__meta {
+  color: var(--ink-soft);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+}
+
+.hero__meta a {
+  color: var(--accent-3);
+}
+
+.hero__meta a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Photo strip — polaroid feel ---------- */
+
+.photo-strip__item img {
+  border: 1px solid var(--rule);
+  filter: sepia(0.08) saturate(0.95);
+}
+
+.photo-strip__caption {
+  color: var(--ink-muted);
+}
+
+/* ---------- Skills ---------- */
+
+.skill-row {
+  border-bottom: 1px solid var(--rule);
+}
+
+.skill-row:last-child {
+  border-bottom: none;
+}
+
+.skill-row__label {
+  color: var(--accent-3);
+}
+
+/* ---------- Notes ---------- */
+
+.coming-soon {
+  color: var(--ink-soft);
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+}
+
+/* ---------- Links ---------- */
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-3);
+}
+
+/* Main content link override for inline links */
+.main a {
+  color: var(--accent-3);
+  text-decoration-color: var(--accent);
+}
+
+.main a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent-3);
+}

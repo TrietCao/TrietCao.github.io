@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Triet Cao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <!-- <link rel="stylesheet" href="assets/css/theme-70s.css"> -->
+  <link rel="stylesheet" href="assets/css/theme-midcentury.css">
+</head>
+<body class="projects-page">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="page-header">
+        <h1>Projects</h1>
+        <p class="tagline">End-to-end data work — each with code and a slide deck.</p>
+      </header>
+
+      <section class="section">
+        <div class="section__header">
+          <span class="section__bar"></span>
+          <h2>Data Science &amp; ML</h2>
+        </div>
+
+        <div class="entry entry--media">
+          <div class="entry__media">
+            <img src="assets/images/project-hillstrom.png" alt="Bootstrap and permutation robustness checks for the Hillstrom email A/B test" onerror="this.parentNode.classList.add('is-empty')">
+          </div>
+          <div class="entry__content">
+            <h3 class="entry__title">Email Marketing A/B Test</h3>
+            <p class="entry__meta">Personal project · A/B testing &amp; statistical inference</p>
+            <p class="entry__body">Analyzed a 64,000-customer email marketing A/B test to find out whether the campaign actually increased customer spending. After confirming the test groups were balanced, I used a Welch t-test with bootstrap and permutation checks to show the email produced a real lift in average spend — mostly from more customers visiting and buying — then translated that lift into expected campaign revenue.</p>
+            <p class="entry__links">
+              <a href="https://github.com/TrietCao/personalized-email-targeting-ab-test" target="_blank" rel="noopener">GitHub →</a>
+              <a href="https://github.com/TrietCao/personalized-email-targeting-ab-test/raw/main/Hillstrom_Email.pptx">Slides ↓</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="entry entry--media">
+          <div class="entry__media">
+            <img src="assets/images/project-hr.png" alt="HR adoption prediction thumbnail" onerror="this.parentNode.classList.add('is-empty')">
+          </div>
+          <div class="entry__content">
+            <h3 class="entry__title">HR Adoption Prediction &amp; Segmentation</h3>
+            <p class="entry__meta">Team of 2 · survey ML</p>
+            <p class="entry__body">Trained a regularized logistic regression on a company HR survey (66.7% holdout accuracy) and used standardized coefficients to show that technological and individual factors drive most of the adoption decision; segmented respondents with K-Means.</p>
+            <p class="entry__links">
+              <a href="https://github.com/TrietCao/hr-analytics-adoption-prediction" target="_blank" rel="noopener">GitHub →</a>
+              <a href="https://github.com/TrietCao/hr-analytics-adoption-prediction/raw/main/HR_Analytics_Project.pptx">Slides ↓</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="entry entry--media">
+          <div class="entry__media">
+            <img src="assets/images/project-mall.png" alt="Mall customer segmentation thumbnail" onerror="this.parentNode.classList.add('is-empty')">
+          </div>
+          <div class="entry__content">
+            <h3 class="entry__title">Mall Customer Segmentation</h3>
+            <p class="entry__meta">Personal project · unsupervised</p>
+            <p class="entry__body">Built a clustering pipeline (log-transform → scaling → elbow → K-Means + PCA) that split 200 customers into four interpretable personas, each mapped to a concrete marketing play.</p>
+            <p class="entry__links">
+              <a href="https://github.com/TrietCao/mall-customer-segmentation" target="_blank" rel="noopener">GitHub →</a>
+              <a href="https://github.com/TrietCao/mall-customer-segmentation/raw/main/Mall_Customer_Segmentation.pptx">Slides ↓</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="entry entry--media">
+          <div class="entry__media">
+            <img src="assets/images/project-delinquency.png" alt="Delinquency risk classification thumbnail" onerror="this.parentNode.classList.add('is-empty')">
+          </div>
+          <div class="entry__content">
+            <h3 class="entry__title">Credit Delinquency Risk Classification</h3>
+            <p class="entry__meta">Personal project · imbalanced classification</p>
+            <p class="entry__body">Predicted serious two-year delinquency on 150K credit profiles (6.7% positive). Used SMOTE + a tuned Random Forest to reach 89% accuracy and 0.78 ROC-AUC, reading the confusion matrix honestly to weigh false alarms against missed defaulters.</p>
+            <p class="entry__links">
+              <a href="https://github.com/TrietCao/credit-delinquency-classification" target="_blank" rel="noopener">GitHub →</a>
+              <a href="https://github.com/TrietCao/credit-delinquency-classification/raw/main/Credit_Delinquency_Classification.pptx">Slides ↓</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="entry entry--media">
+          <div class="entry__media">
+            <img src="assets/images/project-housing.png" alt="California house price prediction thumbnail" onerror="this.parentNode.classList.add('is-empty')">
+          </div>
+          <div class="entry__content">
+            <h3 class="entry__title">California House Price Prediction</h3>
+            <p class="entry__meta">Personal project · regression</p>
+            <p class="entry__body">Compared five regressors under one tuned pipeline on the California housing data. XGBoost explained ~67% of price variance (R²&nbsp;0.672, RMSE&nbsp;≈&nbsp;$54.5K), with engineered per-household ratios driving the gains — wrapped in an interactive predictor.</p>
+            <p class="entry__links">
+              <a href="https://github.com/TrietCao/california-house-price-prediction" target="_blank" rel="noopener">GitHub →</a>
+              <a href="https://github.com/TrietCao/california-house-price-prediction/raw/main/California_House_Price_Prediction.pptx">Slides ↓</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="entry entry--media">
+          <div class="entry__media">
+            <img src="assets/images/project-powerbi.png" alt="Superstore Power BI dashboard thumbnail" onerror="this.parentNode.classList.add('is-empty')">
+          </div>
+          <div class="entry__content">
+            <h3 class="entry__title">Superstore Sales — Power BI Dashboard</h3>
+            <p class="entry__meta">Personal project · BI dashboard</p>
+            <p class="entry__body">Built an interactive Power BI report over the Global Superstore dataset, turning ~50K orders into an executive view — KPI cards for $12.64M sales, $1.47M profit, and return rate with year-over-year deltas, plus sales and profit broken down by category, segment, market, and ship mode. Power Query handled the ETL and DAX drove the measures.</p>
+            <p class="entry__links">
+              <a href="https://github.com/TrietCao/superstore-powerbi-dashboard" target="_blank" rel="noopener">GitHub →</a>
+              <a href="https://app.powerbi.com/view?r=eyJrIjoiNGY1ZTVmYmEtZmI2YS00M2YwLThjNWUtYjQ1MmJiOTc2NGQxIiwidCI6ImI2YTdjYTMwLTRiMDUtNDg5MC05ZTQ4LWFlZmE1ZDA0NWZmMiJ9" target="_blank" rel="noopener">Live dashboard ↗</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__header">
+          <span class="section__bar"></span>
+          <h2>Computational</h2>
+        </div>
+
+        <div class="entry entry--media">
+          <div class="entry__media">
+            <img src="assets/images/project-hyperspectral.png" alt="Hyperspectral imaging thumbnail" onerror="this.parentNode.classList.add('is-empty')">
+          </div>
+          <div class="entry__content">
+            <h3 class="entry__title">Line-Scan Hyperspectral Imaging for Semiconductor Metrology</h3>
+            <p class="entry__meta">Team lead · 3 people</p>
+            <p class="entry__body">Synthesized a paper on high-throughput hyperspectral imaging for chip inspection and compared it against a healthcare imaging application — surfacing the cross-domain value of the same system design.</p>
+          </div>
+        </div>
+
+        <div class="entry entry--media">
+          <div class="entry__media">
+            <img src="assets/images/project-orca.png" alt="ORCA computational chemistry thumbnail" onerror="this.parentNode.classList.add('is-empty')">
+          </div>
+          <div class="entry__content">
+            <h3 class="entry__title">Computational Chemistry with ORCA</h3>
+            <p class="entry__meta">Personal project</p>
+            <p class="entry__body">Ran geometry optimizations and vibrational frequency calculations on methanol, alanine, pyrrole, and formic acid using Hartree–Fock and DFT in an HPC/Linux environment.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="assets/js/sidebar.js"></script>
+</body>
+</html>

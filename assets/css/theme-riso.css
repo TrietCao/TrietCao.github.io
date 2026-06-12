@@ -1,0 +1,237 @@
+/* ============================================
+   THEME-RISO.CSS — Riso print / zine aesthetic
+   Cream paper + fluoro pink + cyan + purple overlay.
+   ============================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap");
+
+:root {
+  --bg:        #F5F2E8;
+  --surface:   #EEE9D9;
+  --ink:       #1F1F1F;
+  --ink-soft:  #3D3D3D;
+  --ink-muted: #6B6B6B;
+  --accent:    #FF4D8B;   /* fluoro pink */
+  --accent-2:  #3CCFCF;   /* cyan */
+  --accent-3:  #6B3F8F;   /* purple overlap */
+  --rule:      #C8C2B0;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 77, 139, 0.12) 1px, transparent 0);
+  background-size: 8px 8px;
+  color: var(--ink);
+  font-family: "Space Grotesk", "Helvetica Neue", Helvetica, sans-serif;
+}
+
+h1, h2, h3,
+.sidebar__name,
+.entry__title {
+  font-family: "Fraunces", "DM Serif Display", Georgia, serif;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.entry__title {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.entry__date,
+.sidebar__role,
+.skill-row__label,
+.photo-strip__caption,
+.sidebar__footer .label,
+code {
+  font-family: "DM Mono", "Space Mono", monospace;
+  color: var(--accent-3);
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  background-color: var(--surface);
+  border-right: 3px solid var(--accent);
+}
+
+.sidebar__name {
+  color: var(--accent);
+}
+
+.sidebar__role {
+  color: var(--accent-2);
+}
+
+.sidebar__divider {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 50%, var(--accent-2) 50%, var(--accent-2) 100%);
+  height: 6px;
+  width: 60px;
+}
+
+.sidebar__nav a {
+  color: var(--ink);
+}
+
+.sidebar__nav a .marker {
+  color: var(--accent);
+}
+
+.sidebar__nav a:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+.sidebar__nav a:hover .marker {
+  color: var(--accent-2);
+}
+
+.sidebar__nav a.is-active {
+  background-color: var(--accent-2);
+  color: var(--ink);
+}
+
+.sidebar__nav a.is-active .marker {
+  color: var(--accent);
+}
+
+.sidebar__footer {
+  border-top: 2px dashed var(--accent);
+}
+
+.sidebar__footer a {
+  color: var(--ink);
+}
+
+.sidebar__footer a:hover {
+  color: var(--accent);
+}
+
+.sidebar__footer .label {
+  color: var(--accent-2);
+}
+
+/* ---------- Sections ---------- */
+
+.section__bar {
+  background-color: var(--accent);
+}
+
+.section:nth-of-type(even) .section__bar {
+  background-color: var(--accent-2);
+}
+
+.section:nth-of-type(3n) .section__bar {
+  background-color: var(--accent-3);
+}
+
+/* ---------- Entries ---------- */
+
+.entry__meta {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.entry__date {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+ul.bullets li::before {
+  color: var(--accent);
+}
+
+/* ---------- Hero ---------- */
+
+.hero__portrait {
+  border: 4px solid var(--bg);
+  outline: 3px solid var(--accent);
+  box-shadow: 8px 8px 0 var(--accent-2);
+  filter: contrast(1.1) saturate(1.1);
+}
+
+.page-header h1 {
+  color: var(--accent);
+}
+
+.page-header .tagline {
+  color: var(--accent-3);
+}
+
+.hero__meta {
+  color: var(--ink-soft);
+  font-family: "DM Mono", monospace;
+  font-size: 0.85rem;
+}
+
+.hero__meta a {
+  color: var(--accent);
+}
+
+.hero__meta a:hover {
+  color: var(--accent-3);
+}
+
+/* ---------- Photo strip ---------- */
+
+.photo-strip__item img {
+  border: 2px solid var(--ink);
+  filter: contrast(1.15) saturate(1.2);
+}
+
+.photo-strip__item:nth-child(2) img {
+  filter: contrast(1.15) saturate(1.2) hue-rotate(-15deg);
+}
+
+.photo-strip__item:nth-child(3) img {
+  filter: contrast(1.15) saturate(1.2) hue-rotate(15deg);
+}
+
+.photo-strip__caption {
+  color: var(--accent-3);
+}
+
+/* ---------- Skills ---------- */
+
+.skill-row {
+  border-bottom: 2px dotted var(--accent-2);
+}
+
+.skill-row:last-child {
+  border-bottom: none;
+}
+
+.skill-row__label {
+  color: var(--accent);
+}
+
+/* ---------- Notes ---------- */
+
+.coming-soon {
+  color: var(--accent-3);
+  border: 2px dashed var(--accent);
+  border-radius: 0;
+}
+
+/* ---------- Links ---------- */
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-3);
+}
+
+.main a {
+  color: var(--accent-3);
+  text-decoration-color: var(--accent);
+}
+
+.main a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent-2);
+}

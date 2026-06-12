@@ -1,0 +1,240 @@
+/* ============================================
+   THEME-TERMINAL.CSS — Phosphor CRT / IBM 5150
+   Black bg + amber phosphor + monospace everything.
+   ============================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap");
+
+:root {
+  --bg:        #0A0F0D;
+  --surface:   #121815;
+  --ink:       #FFB000;   /* amber phosphor */
+  --ink-soft:  #C68A00;
+  --ink-muted: #7E5E1F;
+  --accent:    #FF6E54;   /* CRT red glow */
+  --accent-2:  #6BE3FF;   /* cyan info */
+  --accent-3:  #FFD27A;   /* highlight amber */
+  --rule:      #2A2218;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 176, 0, 0.04) 0px,
+      rgba(255, 176, 0, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  color: var(--ink);
+  font-family: "JetBrains Mono", "IBM Plex Mono", "Courier New", monospace;
+  text-shadow: 0 0 4px rgba(255, 176, 0, 0.35);
+}
+
+h1, h2, h3,
+.sidebar__name,
+.entry__title {
+  font-family: "VT323", "JetBrains Mono", monospace;
+  font-weight: 400;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 1.9rem; }
+
+.entry__title {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.05rem;
+}
+
+.entry__date,
+.sidebar__role,
+.skill-row__label,
+.photo-strip__caption,
+.sidebar__footer .label,
+code {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--accent-2);
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  background-color: var(--surface);
+  border-right: 1px solid var(--ink-muted);
+}
+
+.sidebar__name {
+  color: var(--ink);
+}
+
+.sidebar__role {
+  color: var(--accent-2);
+}
+
+.sidebar__divider {
+  background-color: var(--accent);
+  height: 2px;
+  width: 100%;
+}
+
+.sidebar__nav a {
+  color: var(--ink);
+}
+
+.sidebar__nav a .marker {
+  color: var(--accent);
+}
+
+.sidebar__nav a:hover {
+  background-color: rgba(255, 176, 0, 0.10);
+  color: var(--accent-3);
+}
+
+.sidebar__nav a.is-active {
+  background-color: var(--ink);
+  color: var(--bg);
+  text-shadow: none;
+}
+
+.sidebar__nav a.is-active .marker {
+  color: var(--bg);
+}
+
+.sidebar__footer {
+  border-top: 1px solid var(--rule);
+}
+
+.sidebar__footer a {
+  color: var(--ink);
+}
+
+.sidebar__footer a:hover {
+  color: var(--accent);
+}
+
+.sidebar__footer .label {
+  color: var(--accent-2);
+}
+
+/* ---------- Sections ---------- */
+
+.section__bar {
+  background-color: var(--accent);
+}
+
+.section:nth-of-type(even) .section__bar {
+  background-color: var(--accent-2);
+}
+
+.section__header h2::before {
+  content: "// ";
+  color: var(--ink-muted);
+}
+
+/* ---------- Entries ---------- */
+
+.entry__meta {
+  color: var(--ink-soft);
+  font-style: normal;
+}
+
+.entry__date {
+  color: var(--accent-2);
+}
+
+ul.bullets li::before {
+  content: ">";
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+/* ---------- Hero ---------- */
+
+.hero__portrait {
+  border: 2px solid var(--ink);
+  filter: grayscale(1) sepia(0.4) hue-rotate(-10deg) brightness(0.9) contrast(1.3);
+  box-shadow: 0 0 20px rgba(255, 176, 0, 0.3);
+}
+
+.page-header .tagline {
+  color: var(--ink-soft);
+  font-style: normal;
+}
+
+.page-header .tagline::before {
+  content: "$ ";
+  color: var(--accent);
+}
+
+.hero__meta {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.hero__meta a {
+  color: var(--accent-2);
+}
+
+.hero__meta a:hover {
+  color: var(--accent-3);
+}
+
+/* ---------- Photo strip ---------- */
+
+.photo-strip__item img {
+  border: 1px solid var(--ink-muted);
+  filter: grayscale(0.8) sepia(0.5) hue-rotate(-10deg) brightness(0.85) contrast(1.2);
+}
+
+.photo-strip__caption {
+  color: var(--accent-2);
+}
+
+/* ---------- Skills ---------- */
+
+.skill-row {
+  border-bottom: 1px dashed var(--rule);
+}
+
+.skill-row:last-child {
+  border-bottom: none;
+}
+
+.skill-row__label {
+  color: var(--accent);
+}
+
+/* ---------- Notes ---------- */
+
+.coming-soon {
+  color: var(--ink-soft);
+  border: 1px dashed var(--ink-muted);
+}
+
+/* ---------- Links ---------- */
+
+a {
+  color: var(--accent-2);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--accent-3);
+}
+
+.main a {
+  color: var(--accent-2);
+  text-decoration-color: var(--accent);
+}
+
+.main a:hover {
+  color: var(--accent-3);
+  text-decoration-color: var(--accent-2);
+}

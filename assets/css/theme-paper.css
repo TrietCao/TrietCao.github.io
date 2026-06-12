@@ -1,0 +1,213 @@
+/* ============================================
+   THEME-PAPER.CSS — Paper / typewriter alternate
+   Beige paper + ink black + muted coral accent.
+   Swap with theme-70s.css if user prefers this.
+   ============================================ */
+
+:root {
+  --bg:        #F4EEDF;   /* paper beige */
+  --surface:   #ECE3CE;   /* slightly darker paper */
+  --ink:       #1E1A14;   /* near-black ink */
+  --ink-soft:  #4A413A;   /* faded ink */
+  --ink-muted: #7A6F62;   /* very faded */
+  --accent:    #B8553A;   /* muted terracotta */
+  --accent-2:  #8B7355;   /* sepia */
+  --accent-3:  #5A3A1F;   /* dark sepia */
+  --rule:      #C8B89A;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(0,0,0,0.015) 1px, transparent 1px),
+    radial-gradient(circle at 70% 60%, rgba(0,0,0,0.01) 1px, transparent 1px);
+  background-size: 30px 30px, 50px 50px;
+  color: var(--ink);
+  font-family: "Crimson Pro", "Iowan Old Style", Georgia, serif;
+}
+
+/* ---------- Headings ---------- */
+
+h1, h2, h3,
+.sidebar__name,
+.entry__title {
+  font-family: "Crimson Pro", Georgia, serif;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+
+/* ---------- Monospace ---------- */
+
+.entry__date,
+.sidebar__role,
+.skill-row__label,
+.photo-strip__caption,
+.sidebar__footer .label,
+code {
+  font-family: "Special Elite", "Courier Prime", "Courier New", monospace;
+  color: var(--ink-soft);
+}
+
+.entry__date {
+  font-size: 0.8rem;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  background-color: var(--surface);
+  border-right: 1px dashed var(--rule);
+}
+
+.sidebar__name {
+  color: var(--ink);
+}
+
+.sidebar__role {
+  color: var(--ink-muted);
+}
+
+.sidebar__divider {
+  background-color: var(--ink);
+  height: 2px;
+}
+
+.sidebar__nav a {
+  color: var(--ink);
+}
+
+.sidebar__nav a .marker {
+  color: var(--ink-muted);
+}
+
+.sidebar__nav a:hover {
+  background-color: rgba(30, 26, 20, 0.06);
+}
+
+.sidebar__nav a.is-active {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.sidebar__nav a.is-active .marker {
+  color: var(--bg);
+}
+
+.sidebar__footer {
+  border-top: 1px dashed var(--rule);
+}
+
+.sidebar__footer a {
+  color: var(--ink);
+}
+
+.sidebar__footer a:hover {
+  color: var(--accent);
+}
+
+.sidebar__footer .label {
+  color: var(--ink-muted);
+}
+
+/* ---------- Section dividers ---------- */
+
+.section__bar {
+  background-color: var(--ink);
+  height: 3px;
+}
+
+.section__header h2 {
+  color: var(--ink);
+}
+
+/* ---------- Entries ---------- */
+
+.entry__meta {
+  color: var(--ink-soft);
+}
+
+.entry__date {
+  color: var(--ink-muted);
+}
+
+/* ---------- Bullets ---------- */
+
+ul.bullets li::before {
+  color: var(--ink);
+  content: "—";
+  left: -0.2rem;
+  top: 0;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+/* ---------- Hero / portrait ---------- */
+
+.hero__portrait {
+  border: 1px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--rule);
+  filter: sepia(0.15) contrast(0.95);
+}
+
+.page-header .tagline {
+  color: var(--ink-soft);
+}
+
+.hero__meta {
+  color: var(--ink-soft);
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 0.85rem;
+}
+
+.hero__meta a {
+  color: var(--ink);
+}
+
+/* ---------- Photo strip ---------- */
+
+.photo-strip__item img {
+  border: 1px solid var(--rule);
+  filter: sepia(0.3) contrast(0.92) saturate(0.85);
+}
+
+.photo-strip__caption {
+  color: var(--ink-muted);
+}
+
+/* ---------- Skills ---------- */
+
+.skill-row {
+  border-bottom: 1px dotted var(--rule);
+}
+
+.skill-row__label {
+  color: var(--ink-muted);
+}
+
+/* ---------- Notes ---------- */
+
+.coming-soon {
+  color: var(--ink-soft);
+  border: 1px dashed var(--rule);
+}
+
+/* ---------- Links ---------- */
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--accent-3);
+}
+
+.main a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+}
+
+.main a:hover {
+  color: var(--accent);
+}

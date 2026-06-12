@@ -1,0 +1,11 @@
+# Editor / tooling
+.claude/
+CLAUDE.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local server / temp
+*.log
+*.tmp

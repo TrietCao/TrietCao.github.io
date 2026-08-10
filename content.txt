@@ -22,7 +22,7 @@ EMAIL: trietcaom@gmail.com
 GITHUB: https://github.com/TrietCao
 LINKEDIN: https://www.linkedin.com/in/triet-cao-aa380336b/
 # The resume PDF sits next to index.html. If you rename the file, update it here.
-RESUME: Resume_DSDA.pdf
+RESUME: Triet_Resume.pdf
 DESCRIPTION: Triet Cao — mathematics & statistics at Purdue, focused on statistical inference, experimental design, and causal inference. Data science projects, A/B testing, and research.
 
 

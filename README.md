@@ -23,7 +23,7 @@ moving a project to the top of `[PROJECTS]` puts it first on the page.
 ```
 index.html            ← the only page at this level
 content.txt           ← all the writing
-Resume_DSDA.pdf       ← the resume lives here, next to index.html
+Triet_Resume.pdf      ← the resume lives here, next to index.html
 pages/                projects.html · research.html · blog.html   (generated)
 assets/
   css/

@@ -12,4 +12,5 @@ Thumbs.db
 
 # Project source folders — each one is its own git repo, pushed separately.
 # Keep them out of the website repo (they hold large data files).
-projects/
+# Leading slash anchors this to the top level only, so assets/images/projects/ still ships.
+/projects/

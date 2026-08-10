@@ -17,7 +17,7 @@
   ];
 
   const documents = [
-    { href: "Resume_DSDA.pdf", label: "Download Resume", icon: "↓" }
+    { href: "Triet_Resume.pdf", label: "Download Resume", icon: "↓" }
   ];
 
   const externalLinks = [

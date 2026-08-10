@@ -9,3 +9,7 @@ Thumbs.db
 # Local server / temp
 *.log
 *.tmp
+
+# Project source folders — each one is its own git repo, pushed separately.
+# Keep them out of the website repo (they hold large data files).
+projects/

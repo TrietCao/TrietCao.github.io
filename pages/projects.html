@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Triet Cao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <!-- Theme — swap this one line for any file in assets/css/themes/ -->
+  <link rel="stylesheet" href="../assets/css/theme-midcentury.css">
+</head>
+<body class="projects-page">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="page-header">
+        <h1>Projects</h1>
+        <p class="tagline">End-to-end data work — each with code and a slide deck.</p>
+      </header>
+
+      <section class="section">
+        <div class="section__header">
+          <span class="section__bar"></span>
+          <h2>Data Science &amp; ML</h2>
+        </div>
+      <article class="entry entry--media">
+        <div class="entry__media">
+          <img src="../assets/images/projects/school-housing.png" alt="Model diagnostics and the partial F-test for the school-quality block" onerror="this.parentNode.classList.add('is-empty')">
+        </div>
+        <div class="entry__content">
+          <h3 class="entry__title">School Quality and Housing Prices</h3>
+          <p class="entry__meta">Personal project · multiple linear regression in R</p>
+          <p class="entry__body">Does school quality contribute additional explanatory power beyond neighborhood characteristics? After diagnosis and remedies, such as assumption testing and transformations, my final model achieved an adjusted R^2 of over 92%. Using regression analysis methods, I built a regression model and then used a partial F test to show that school quality contributes significantly to housing price prediction.</p>
+          <p class="entry__links">
+            <a href="https://github.com/TrietCao/school-quality-home-price-regression" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry entry--media">
+        <div class="entry__media">
+          <img src="../assets/images/projects/email-ab-test.png" alt="Bootstrap and permutation robustness checks for the Hillstrom email A/B test" onerror="this.parentNode.classList.add('is-empty')">
+        </div>
+        <div class="entry__content">
+          <h3 class="entry__title">Email Marketing A/B Test</h3>
+          <p class="entry__meta">Personal project · A/B testing &amp; statistical inference</p>
+          <p class="entry__body">Do customers spend more when the email category matches their historical shopping behavior? I analyzed a 64,000-customer email marketing A/B test to determine whether the campaign increased customer spending. After preparing and cleaning the data, I used a Welch t-test with bootstrap and permutation checks to show the email produced a real lift in average spend, and then translated that lift into expected campaign revenue.</p>
+          <p class="entry__links">
+            <a href="https://github.com/TrietCao/personalized-email-targeting-ab-test" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/TrietCao/personalized-email-targeting-ab-test/raw/main/Hillstrom_Email.pptx" target="_blank" rel="noopener">Slides</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry entry--media">
+        <div class="entry__media">
+          <img src="../assets/images/projects/hr-analytics.png" alt="HR adoption prediction thumbnail" onerror="this.parentNode.classList.add('is-empty')">
+        </div>
+        <div class="entry__content">
+          <h3 class="entry__title">HR Adoption Prediction &amp; Segmentation</h3>
+          <p class="entry__meta">Team of 2 · survey ML</p>
+          <p class="entry__body">Trained a regularized logistic regression on a company HR survey (66.7% holdout accuracy) and used standardized coefficients to show that technological and individual factors drive most of the adoption decision; segmented respondents with K-Means.</p>
+          <p class="entry__links">
+            <a href="https://github.com/TrietCao/hr-analytics-adoption-prediction" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/TrietCao/hr-analytics-adoption-prediction/raw/main/HR_Analytics_Project.pptx" target="_blank" rel="noopener">Slides</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry entry--media">
+        <div class="entry__media">
+          <img src="../assets/images/projects/mall-segmentation.png" alt="Mall customer segmentation thumbnail" onerror="this.parentNode.classList.add('is-empty')">
+        </div>
+        <div class="entry__content">
+          <h3 class="entry__title">Mall Customer Segmentation</h3>
+          <p class="entry__meta">Personal project · unsupervised</p>
+          <p class="entry__body">Built a clustering pipeline (log-transform → scaling → elbow → K-Means + PCA) that split 200 customers into four interpretable personas, each mapped to a concrete marketing play.</p>
+          <p class="entry__links">
+            <a href="https://github.com/TrietCao/mall-customer-segmentation" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/TrietCao/mall-customer-segmentation/raw/main/Mall_Customer_Segmentation.pptx" target="_blank" rel="noopener">Slides</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry entry--media">
+        <div class="entry__media">
+          <img src="../assets/images/projects/credit-delinquency.png" alt="Delinquency risk classification thumbnail" onerror="this.parentNode.classList.add('is-empty')">
+        </div>
+        <div class="entry__content">
+          <h3 class="entry__title">Credit Delinquency Risk Classification</h3>
+          <p class="entry__meta">Personal project · imbalanced classification</p>
+          <p class="entry__body">Predicted serious two-year delinquency on 150K credit profiles (6.7% positive). Used SMOTE + a tuned Random Forest to reach 89% accuracy and 0.78 ROC-AUC, reading the confusion matrix honestly to weigh false alarms against missed defaulters.</p>
+          <p class="entry__links">
+            <a href="https://github.com/TrietCao/credit-delinquency-classification" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/TrietCao/credit-delinquency-classification/raw/main/Credit_Delinquency_Classification.pptx" target="_blank" rel="noopener">Slides</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry entry--media">
+        <div class="entry__media">
+          <img src="../assets/images/projects/california-housing.png" alt="California house price prediction thumbnail" onerror="this.parentNode.classList.add('is-empty')">
+        </div>
+        <div class="entry__content">
+          <h3 class="entry__title">California House Price Prediction</h3>
+          <p class="entry__meta">Personal project · regression</p>
+          <p class="entry__body">Compared five regressors under one tuned pipeline on the California housing data. XGBoost explained ~67% of price variance (R²&nbsp;0.672, RMSE&nbsp;≈&nbsp;$54.5K), with engineered per-household ratios driving the gains — wrapped in an interactive predictor.</p>
+          <p class="entry__links">
+            <a href="https://github.com/TrietCao/california-house-price-prediction" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/TrietCao/california-house-price-prediction/raw/main/California_House_Price_Prediction.pptx" target="_blank" rel="noopener">Slides</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry entry--media">
+        <div class="entry__media">
+          <img src="../assets/images/projects/powerbi-superstore.png" alt="Superstore Power BI dashboard thumbnail" onerror="this.parentNode.classList.add('is-empty')">
+        </div>
+        <div class="entry__content">
+          <h3 class="entry__title">Superstore Sales — Power BI Dashboard</h3>
+          <p class="entry__meta">Personal project · BI dashboard</p>
+          <p class="entry__body">Built an interactive Power BI report over the Global Superstore dataset, turning ~50K orders into an executive view — KPI cards for $12.64M sales, $1.47M profit, and return rate with year-over-year deltas, plus sales and profit broken down by category, segment, market, and ship mode. Power Query handled the ETL and DAX drove the measures.</p>
+          <p class="entry__links">
+            <a href="https://github.com/TrietCao/superstore-powerbi-dashboard" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://app.powerbi.com/view?r=eyJrIjoiNGY1ZTVmYmEtZmI2YS00M2YwLThjNWUtYjQ1MmJiOTc2NGQxIiwidCI6ImI2YTdjYTMwLTRiMDUtNDg5MC05ZTQ4LWFlZmE1ZDA0NWZmMiJ9" target="_blank" rel="noopener">Live dashboard</a>
+          </p>
+        </div>
+      </article>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/js/sidebar.js"></script>
+</body>
+</html>

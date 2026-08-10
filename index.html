@@ -5,13 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Triet Cao — Statistics &amp; Data Science @ Purdue</title>
   <meta name="description" content="Triet Cao — mathematics &amp; statistics at Purdue, focused on statistical inference, experimental design, and causal inference. Data science projects, A/B testing, and research.">
-  <meta name="keywords" content="Triet Cao, statistical inference, data science, statistical machine learning, causal inference, experimental design, A/B testing, applied scientist, data scientist, Purdue statistics">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/base.css">
-  <!-- <link rel="stylesheet" href="assets/css/theme-70s.css"> -->
-  <!-- To switch theme, comment the line above and uncomment below: -->
+  <!-- Theme — swap this one line for any file in assets/css/themes/ -->
   <link rel="stylesheet" href="assets/css/theme-midcentury.css">
 </head>
 <body>
@@ -42,8 +40,8 @@
           <span class="section__bar"></span>
           <h2>About</h2>
         </div>
-        <p>I'm a senior at Purdue studying mathematics and statistics, looking for <strong>data scientist / data analyst and applied scientist</strong> roles where careful analysis actually moves the decision. My interests lie in statistical inference, modeling, and applied work with real-world data, with an emphasis on conclusions that are rigorous and well-supported. Furthermore, I would like to explore causal inference and experimental design.</p>
-        <p>Earlier I worked in the Purdue Experimental Mathematics Lab on graph energy and matrix completion, and spent a summer at the University of Dayton simulating chemiluminescence spectra of the OH radical. On the side I build data and ML projects and tutor calculus, statistics, physics, and chemistry.</p>
+        <p>I am a junior in Statistics and Mathematics at Purdue in West Lafayette. I am currently seeking research or internship opportunities as a Data Scientist or Applied Scientist, as well as roles related to data, such as business or social science analytics. My current interests are Causal Inference, Regression Analysis, and Experimental Design.</p>
+        <p>Currently, I am taking classes in Casualty and Experimental Design, Statistical Theory, and Stochastic Processes. Earlier, I worked on building regression models for some projects and tackled some machine learning applications.</p>
       </section>
 
       <section class="section">
@@ -61,7 +59,7 @@
         </div>
         <div class="skill-row">
           <div class="skill-row__label">Statistics</div>
-          <div class="skill-row__value">Statistical inference · Regression Analysis · A/B testing</div>
+          <div class="skill-row__value">Statistical inference · Regression analysis · A/B testing</div>
         </div>
         <div class="skill-row">
           <div class="skill-row__label">Methods</div>
@@ -75,19 +73,19 @@
           <h2>Explore</h2>
         </div>
         <div class="card-grid">
-          <a class="card" href="projects.html">
+          <a class="card" href="pages/projects.html">
             <p class="card__kicker">01 · Data</p>
             <h3 class="card__title">Projects</h3>
             <p class="card__desc">End-to-end data work — each with code and a slide deck.</p>
             <span class="card__cta">Browse projects →</span>
           </a>
-          <a class="card" href="research.html">
+          <a class="card" href="pages/research.html">
             <p class="card__kicker">02 · Math</p>
             <h3 class="card__title">Research</h3>
             <p class="card__desc">Graph energy and matrix completion at Purdue; chemiluminescence spectra at Dayton.</p>
             <span class="card__cta">Read about it →</span>
           </a>
-          <a class="card" href="blog.html">
+          <a class="card" href="pages/blog.html">
             <p class="card__kicker">03 · Life</p>
             <h3 class="card__title">Blog &amp; Travel</h3>
             <p class="card__desc">Places, photos, and things from outside the lab.</p>
@@ -95,45 +93,6 @@
           </a>
         </div>
       </section>
-
-      <section class="section" id="thoughts">
-        <div class="section__header">
-          <span class="section__bar"></span>
-          <h2>Thoughts</h2>
-        </div>
-        <p class="section__lede">Short notes from what I'm reading and building — mostly causal inference and experimental design.</p>
-
-        <div class="entry">
-          <div class="entry__date">2026-06-02</div>
-          <div>
-            <h3 class="entry__title">When a difference in means isn't a treatment effect</h3>
-            <div class="entry__body">
-              <p>Randomizing who gets the email is what lets me read the spend gap as <em>caused</em> by the email — not the test I run afterward. In a recent A/B study I could say that cleanly for email-vs-no-email, but the moment I split recipients by whether the campaign "matched" their past behavior, randomization was gone: matched and mismatched customers already differ before any email is sent. Same t-test, completely different license to claim cause. I'm increasingly convinced the design <em>is</em> the argument, and the statistics just quantify it.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="entry">
-          <div class="entry__date">2026-05-20</div>
-          <div>
-            <h3 class="entry__title">A small effect on a large base</h3>
-            <div class="entry__body">
-              <p>With 64,000 customers, a Cohen's <em>d</em> of 0.04 still clears p &lt; 0.001 — significance mostly says "not noise," not "this matters." So I've started reporting the dollar lift and a 95% lower bound next to the p-value, then a power / minimum-detectable-effect curve so the design's resolution is explicit. A lift too small to feel per customer can still be real money once you multiply by the base — but only after you've ruled out that you merely had the sample size to detect nothing in particular.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="entry">
-          <div class="entry__date">2026-05-06</div>
-          <div>
-            <h3 class="entry__title">Why I keep a permutation test next to every t-test</h3>
-            <div class="entry__body">
-              <p>When the outcome is 99% zeros and wildly skewed, I don't fully trust a single parametric p-value. Re-deriving the same conclusion three ways — Welch, a bootstrap CI, and a permutation null — is cheap insurance: if the dollar result, the log-scale result, and the distribution-free result all agree, the finding isn't an artifact of one assumption. Robustness checks have quietly become my favorite part of an analysis.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </main>
   </div>
   <script src="assets/js/sidebar.js"></script>

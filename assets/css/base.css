@@ -178,14 +178,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Hairline rule extending from the heading to the right edge */
-.section__header::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background-color: var(--rule);
-}
-
 /* Entry: date on left, content on right (like CV) */
 
 .entry {

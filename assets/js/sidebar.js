@@ -10,14 +10,14 @@
 
 (function () {
   const navItems = [
-    { href: "index.html",          label: "Home" },
-    { href: "pages/projects.html", label: "Projects" },
+    { href: "index.html", label: "Home" },
     { href: "pages/research.html", label: "Research" },
-    { href: "pages/blog.html",     label: "Blog &amp; Travel" }
+    { href: "pages/projects.html", label: "Projects" },
+    { href: "pages/blog.html", label: "Blog &amp; Travel" }
   ];
 
   const documents = [
-    { href: "Triet_Resume.pdf", label: "Download Resume", icon: "↓" }
+    { href: "Triet_Cao_CV.pdf", label: "Download CV", icon: "↓" }
   ];
 
   const externalLinks = [

@@ -1,11 +1,13 @@
-"""Build the website from content.txt.
+"""Build the website from content.docx (or content.txt).
 
     python tools/build.py
 
-Reads ../content.txt and writes index.html, pages/projects.html,
-pages/research.html and pages/blog.html, plus the link lists in
-assets/js/sidebar.js. Nothing else is touched — layout and colours live
-in assets/css/.
+Reads the content file next to this folder and writes index.html,
+pages/projects.html, pages/research.html and pages/blog.html, plus the link
+lists in assets/js/sidebar.js. Nothing else is touched — layout and colours
+live in assets/css/.
+
+content.docx is preferred; content.txt is used if there is no Word file.
 """
 
 import os
@@ -17,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Keys recognised as "FIELD: value". Anything else is treated as body text.
 FIELDS = ("TITLE", "META", "IMAGE", "ALT", "LINKS", "TEXT", "LEDE", "PHOTO",
           "HEADLINE", "TAGLINE", "HEADING", "KICKER", "KEYWORDS",
-          "NAME", "ROLE", "LOCATION", "EMAIL",
+          "NAME", "ROLE", "LOCATION", "EMAIL", "NAV",
           "GITHUB", "LINKEDIN", "CV", "RESUME", "DESCRIPTION")
 
 KEY = re.compile(r"^([A-Z][A-Z ]*?):\s*(.*)$")
@@ -25,11 +27,46 @@ KEY = re.compile(r"^([A-Z][A-Z ]*?):\s*(.*)$")
 
 # ---------------------------------------------------------------- parsing
 
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+def docx_lines(path):
+    """A .docx -> one line of text per paragraph, in document order.
+
+    Text is read from every <w:t> node, so words sitting inside a hyperlink
+    (Word turns typed URLs into hyperlink fields) are not lost. Table rows
+    come through as "cell | cell | cell", the shape the pipe-row formats use.
+    """
+    from docx import Document
+
+    lines = []
+    for child in Document(path).element.body.iterchildren():
+        if child.tag == W + "p":
+            # Word has no hard wrapping, so pressing Enter always means a new
+            # paragraph. The blank line appended after it is what the field
+            # parser reads as a paragraph break. (Shift+Enter stays on one line.)
+            lines.append("".join(t.text or "" for t in child.iter(W + "t")))
+            lines.append("")
+        elif child.tag == W + "tbl":
+            for row in child.findall(W + "tr"):
+                cells = ["".join(t.text or "" for t in c.iter(W + "t")).strip()
+                         for c in row.findall(W + "tc")]
+                lines.append(" | ".join(cells))
+    return lines
+
+
+def source_lines(path):
+    """Lines of the content file, whether it is a .docx or a .txt."""
+    if path.lower().endswith(".docx"):
+        return docx_lines(path)
+    with open(path, encoding="utf-8") as fh:
+        return fh.read().splitlines()
+
+
 def read_blocks(path):
-    """content.txt -> {"HOME": [lines], "PROJECTS": [lines], ...}"""
+    """The content file -> {"HOME": [lines], "PROJECTS": [lines], ...}"""
     blocks, cur = {}, None
-    for raw in open(path, encoding="utf-8"):
-        line = raw.rstrip("\n")
+    for line in source_lines(path):
         stripped = line.lstrip()
         if stripped.startswith("#") and not stripped.startswith("##"):
             continue  # '#' is a comment, '## x' is a sub-heading
@@ -61,13 +98,25 @@ def split_entries(lines):
     """-> (lines before the first '---', [entry lines, ...])"""
     head, ents = [], []
     for line in lines:
-        if line.strip() == "---":
+        if line.strip().startswith("---"):
             ents.append([])
         elif ents:
             ents[-1].append(line)
         else:
             head.append(line)
     return head, ents
+
+
+def entries_of(lines):
+    """Entries in one section -> (leftover lines, [entry lines, ...]).
+
+    The first entry does not need a separator in front of it: a leading run of
+    lines is taken as an entry as soon as it carries a TITLE."""
+    pre, ents = split_entries(lines)
+    if any(l.strip().startswith("TITLE:") for l in pre):
+        ents.insert(0, pre)
+        pre = []
+    return pre, ents
 
 
 def fields_of(lines):
@@ -106,9 +155,22 @@ def linkify_mail(text):
     return re.sub(r"([\w.+-]+@[\w-]+(?:\.[\w-]+)+)", r'<a href="mailto:\1">\1</a>', text)
 
 
+PAGES = {
+    "home":     "index.html",
+    "projects": "pages/projects.html",
+    "research": "pages/research.html",
+    "blog":     "pages/blog.html",
+}
+
+
+def page_href(label):
+    """"Blog & Travel" -> "pages/blog.html". Keyed on the first word."""
+    return PAGES.get(label.split("&")[0].strip().lower())
+
+
 def links_html(spec, indent):
     items = []
-    for part in (spec or "").split("|"):
+    for part in (spec or "").replace("→", "->").split("|"):
         if "->" not in part:
             continue
         label, url = part.split("->", 1)
@@ -178,9 +240,10 @@ def page(title, body, depth, extra_head="", body_class=""):
 
 
 def header_html(f):
+    tagline = (f'\n        <p class="tagline">{esc(f["TAGLINE"])}</p>'
+               if f.get("TAGLINE") else "")
     return f"""      <header class="page-header">
-        <h1>{esc(f.get("HEADING", ""))}</h1>
-        <p class="tagline">{esc(f.get("TAGLINE", ""))}</p>
+        <h1>{esc(f.get("HEADING", ""))}</h1>{tagline}
       </header>
 
 """
@@ -202,15 +265,12 @@ def build_home(site, lines):
           <div class="skill-row__value">{esc(r[1])}</div>
         </div>""" for r in rows_of(sub_lines) if len(r) > 1)
         elif key == "explore":
-            href = {"projects": "pages/projects.html",
-                    "research": "pages/research.html",
-                    "blog": "pages/blog.html"}
             cards = []
             for r in rows_of(sub_lines):
                 if len(r) < 4:
                     continue
                 kicker, title, desc, cta = r[0], r[1], r[2], r[3]
-                target = href.get(title.split("&")[0].strip().lower(), "#")
+                target = page_href(title) or "#"
                 cards.append(f"""          <a class="card" href="{target}">
             <p class="card__kicker">{esc(kicker)}</p>
             <h3 class="card__title">{esc(title)}</h3>
@@ -226,7 +286,7 @@ def build_home(site, lines):
     keywords = ""
     if f.get("KEYWORDS"):
         items = "\n".join(f"            <li>{esc(k.strip())}</li>"
-                          for k in f["KEYWORDS"].split("·") if k.strip())
+                          for k in re.split(r"[·,]", f["KEYWORDS"]) if k.strip())
         keywords = f'\n          <ul class="hero__keywords">\n{items}\n          </ul>'
 
     kicker = f'\n          <p class="hero__kicker">{esc(f["KICKER"])}</p>' if f.get("KICKER") else ""
@@ -259,7 +319,7 @@ def build_projects(site, lines):
     f = fields_of(split_entries(head)[0])
     out = []
     for name, sub_lines in subs or [(None, head)]:
-        ents = split_entries(sub_lines)[1]
+        ents = entries_of(sub_lines)[1]
         inner = "\n\n".join(entry_html(fields_of(e), "../assets/images/projects") for e in ents)
         out.append(section_html(name, inner) if name
                    else f'      <section class="section">\n{inner}\n      </section>\n')
@@ -272,7 +332,7 @@ def build_research(site, lines):
     f = fields_of(head)
     out = []
     for name, sub_lines in subs:
-        pre, ents = split_entries(sub_lines)
+        pre, ents = entries_of(sub_lines)
         if ents:
             inner = "\n\n".join(entry_html(fields_of(e), "../assets/images/research")
                                 for e in ents)
@@ -314,6 +374,18 @@ def build_sidebar(site):
     path = os.path.join(ROOT, "assets", "js", "sidebar.js")
     src = open(path, encoding="utf-8").read()
 
+    nav = []
+    for label in [n.strip() for n in site.get("NAV", "").split("|") if n.strip()]:
+        href = page_href(label)
+        if href:
+            nav.append(f'    {{ href: "{href}", label: "{esc(label)}" }}')
+        else:
+            print(f"  ! NAV lists an unknown page: {label} — left out")
+    if nav:
+        src = re.sub(r"  const navItems = \[.*?\n  \];",
+                     "  const navItems = [\n" + ",\n".join(nav) + "\n  ];",
+                     src, flags=re.S)
+
     docs = []
     for key, label in (("CV", "Download CV"), ("RESUME", "Download Resume")):
         name = site.get(key)
@@ -338,9 +410,13 @@ def build_sidebar(site):
 # ---------------------------------------------------------------- main
 
 def main():
-    src = os.path.join(ROOT, "content.txt")
-    if not os.path.exists(src):
-        sys.exit("content.txt not found.")
+    for name in ("content.docx", "content.txt"):
+        src = os.path.join(ROOT, name)
+        if os.path.exists(src):
+            break
+    else:
+        sys.exit("No content.docx or content.txt found.")
+    print(f"  reading {os.path.basename(src)}")
 
     blocks = read_blocks(src)
     missing = [b for b in ("SITE", "HOME", "PROJECTS", "RESEARCH", "BLOG") if b not in blocks]

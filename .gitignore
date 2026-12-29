@@ -10,3 +10,9 @@ Thumbs.db
 # Keep them out of the website repo (they hold large data files).
 # Leading slash anchors this to the top level only, so assets/images/projects/ still ships.
 /projects/
+
+# Folders that stay on this computer (old versions, samples, private notes).
+/_*/
+
+# Python
+__pycache__/

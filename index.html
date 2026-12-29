@@ -1,97 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Triet Cao — Statistics &amp; Data Science @ Purdue</title>
-  <meta name="description" content="Triet Cao — mathematics &amp; statistics at Purdue, focused on statistical inference, experimental design, and causal inference. Data science projects, A/B testing, and research.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <!-- Theme — swap this one line for any file in assets/css/themes/ -->
-  <link rel="stylesheet" href="assets/css/theme-midcentury.css">
+<meta charset="utf-8">
+<title>Triet Cao</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Triet Cao, Math &amp; Statistics undergrad at Purdue, studying causal inference and causal discovery.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-  <div class="layout">
-    <aside class="sidebar" id="sidebar"></aside>
-
-    <main class="main">
-      <section class="hero">
-        <div>
-          <p class="hero__kicker">Hello, I'm</p>
-          <h1>Triet Cao.</h1>
-          <p class="tagline">Math &amp; Statistics undergrad at Purdue.</p>
-          <ul class="hero__keywords">
-            <li>Causal Inference</li>
-            <li>Network Interference</li>
-            <li>Geospatial Analysis</li>
-            <li>Causal Discovery</li>
-            <li>Machine Learning</li>
-            <li>Spatial Statistics</li>
-          </ul>
-          <div class="hero__meta">
-            <p>West Lafayette, Indiana</p>
-            <p><a href="mailto:cao584@purdue.edu">cao584@purdue.edu</a></p>
-          </div>
-        </div>
-        <img src="assets/images/portrait.jpg" alt="Portrait of Triet Cao" class="hero__portrait">
-      </section>
-
-      <section class="section">
-        <div class="section__header">
-          <span class="section__bar"></span>
-          <h2>About</h2>
-        </div>
-        <p>Hi, my name is Triet Cao (Triet Minh Cao in legal documents). I am a senior in Mathematics and Statistics at Purdue University. I am interested in Causal Inference, focusing on methodology and solving contemporary problems.</p>
-        <p>Currently, I am taking Causal Inference with Dr. Bong, where I am inspired by this research direction in both methodology and application. My most recent methodology project focused on spillover effects in causal inference under Dr. Bong’s guidance, where I applied it to prove causal effects from households that received water-saving encouragement to those that did not.</p>
-        <p>I have built a Bayesian Network in the DUIRI Program, supervised by Dr. Johnson. Specifically, I have handled a scalable causal model for geospatial data, predicting the causality of social conflicts based on local climate conditions. This is important for informing local government about the effects of interventions to avoid conflicts caused by heat.</p>
-        <p>I am seeking a graduate program opportunity where I can study causal inference and statistical methodology more deeply. I aspire to develop more effective methodological proofs for causal effects in more complex data, such as geospatial, time-series, and high-dimensional data. Moreover, I love to carry out research to solve real-world problems, especially environmental or social problems.</p>
-      </section>
-
-      <section class="section">
-        <div class="section__header">
-          <span class="section__bar"></span>
-          <h2>Toolkit</h2>
-        </div>
-        <div class="skill-row">
-          <div class="skill-row__label">Programing</div>
-          <div class="skill-row__value">R· Python · SQL · MATLAB</div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-row__label">ML &amp; Data</div>
-          <div class="skill-row__value">scikit-learn · TensorFlow · NumPy / Pandas · Power BI</div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section__header">
-          <span class="section__bar"></span>
-          <h2>Explore</h2>
-        </div>
-        <div class="card-grid">
-          <a class="card" href="pages/projects.html">
-            <p class="card__kicker">01 · Data</p>
-            <h3 class="card__title">Projects</h3>
-            <p class="card__desc">End-to-end data work — each with code and a slide deck.</p>
-            <span class="card__cta">Browse projects →</span>
-          </a>
-          <a class="card" href="pages/research.html">
-            <p class="card__kicker">02 · Math</p>
-            <h3 class="card__title">Research</h3>
-            <p class="card__desc">Graph energy and matrix completion at Purdue; chemiluminescence spectra at Dayton.</p>
-            <span class="card__cta">Read about it →</span>
-          </a>
-          <a class="card" href="pages/blog.html">
-            <p class="card__kicker">03 · Life</p>
-            <h3 class="card__title">Blog &amp; Travel</h3>
-            <p class="card__desc">Places, photos, and things from outside the lab.</p>
-            <span class="card__cta">See photos →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-  <script src="assets/js/sidebar.js"></script>
+<div class="page">
+<nav class="menu" aria-label="Main">
+<p class="name"><a href="#top">Triet Cao</a></p>
+<ul>
+<li><a href="#research">Research</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#photos">Photos</a></li>
+<li><a class="cv" href="Triet_Cao_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+</ul>
+</nav>
+<div class="content">
+<header class="hero" id="top">
+<p class="portrait"><img src="assets/images/portrait.jpg" alt="Portrait of Triet Cao"></p>
+<div class="who">
+<p class="label">Purdue University</p>
+<h1>Triet Cao</h1>
+</div>
+<div class="intro">
+<p class="lede">Math &amp; Statistics undergrad at Purdue, studying causal inference and causal discovery.</p>
+<ul class="contact">
+<li><a href="mailto:cao584@purdue.edu">cao584@purdue.edu</a></li>
+<li><a href="Triet_Cao_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+<li><a href="https://github.com/TrietCao" target="_blank" rel="noopener">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/triet-cao-aa380336b/" target="_blank" rel="noopener">LinkedIn</a></li>
+</ul>
+</div>
+</header>
+<main>
+<section aria-labelledby="research"><h2 id="research">Research</h2>
+<div class="timeline">
+<div class="stop"><article class="card">
+<div class="words"><p class="label">Fall 2026</p>
+<h3>Towards a global conflict heatmap informed by climate change stressors</h3>
+<p class="meta">Discovery Undergraduate Interdisciplinary Research Internship, with Dr. David Johnson. Paper in preparation.</p>
+<p>I developed a DAG and Bayesian network using geospatial data, showing how heat is linked to conflict and the role of mediators. Based on that result, I predicted the likelihood of conflicts at a 1x1-degree scale up to 2100, producing a global map of conflict probabilities.</p></div>
+<figure class="photo"><img src="assets/images/research/heat-conflict-poster.jpg" alt="Triet Cao next to the Global conflict heatmap poster at Purdue" loading="lazy"></figure>
+</article></div>
+<div class="stop"><article class="card">
+<div class="words"><p class="label">Spring 2026</p>
+<h3>Graph Energy and the Completion Number</h3>
+<p class="meta">Purdue Experimental Mathematics Lab, with Dr. Thomas Sinclair</p>
+<p>I developed a program to convert a graph into a partial Hermitian matrix and perform a partial positivity test. I also built a program to check chordality by finding an elimination ordering of the graph. Using Cauchy interlacing and recursive Schur complements, I derived bounds on completion numbers.</p>
+<p class="links"><a href="https://github.com/TrietCao/completion-number-schur-complement/blob/main/Final_Poster.pdf" target="_blank" rel="noopener">Poster (PDF)</a> <a href="https://github.com/TrietCao/completion-number-schur-complement" target="_blank" rel="noopener">Code</a></p></div>
+<figure class="photo"><img src="assets/images/research/completion-number.jpg" alt="Triet Cao and colleagues with the Completion Number of a Graph poster at Purdue" loading="lazy"></figure>
+</article></div>
+<div class="stop"><article class="card">
+<div class="words"><p class="label">Summer 2025</p>
+<h3>Simulating Chemiluminescence Spectra of the OH Radical</h3>
+<p class="meta">University of Dayton, Berry Summer Thesis Institute, with Dr. Avdhoot Datar</p>
+<p>I modeled emission spectra of OH and OD radicals by solving the time-dependent Schrödinger equation, revealing isotope effects on wave-packet timescales. The paper was published by the Berry Summer Thesis Institute in 2025.</p>
+<p class="links"><a href="https://ecommons.udayton.edu/uhp_bsti_2025/9" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/TrietCao/quantum-harmonic-oscillator-fortran" target="_blank" rel="noopener">Code</a></p></div>
+<figure class="photo"><img src="assets/images/research/oh-radical-talk.jpg" alt="Triet Cao presenting the OH radical project at the University of Dayton" loading="lazy"></figure>
+</article></div>
+</div>
+</section>
+<section aria-labelledby="projects"><h2 id="projects">Projects</h2>
+<div class="timeline">
+<div class="stop"><article class="card">
+<div class="words"><p class="label">Causal Inference</p>
+<h3>Causal Inference Literature Review and Presentation</h3>
+<p class="meta">Spillover Effect in Intervention</p>
+<p>I worked on literature reviews examining the spillover effects of interventions, approaching social science and economic problems. I reproduced and presented the research by Lopez-Rivas (2024), which used a randomized experiment in Colombia to study the spillover effects of providing information on water-saving reports.</p></div>
+<figure class="plot"><a class="chart" href="assets/images/projects/causal-inference-spillover.png" data-full aria-label="Enlarge the figure: Six line charts of changes in water usage by month, for households that got the reports and for their neighbors"><img src="assets/images/projects/causal-inference-spillover.png" alt="Six line charts of changes in water usage by month, for households that got the reports and for their neighbors" loading="lazy"></a><figcaption>Figure 5 in Lopez-Rivas (2024)</figcaption></figure>
+</article></div>
+<div class="stop"><article class="card">
+<div class="words"><p class="label">Markov Processes</p>
+<h3>Markov Chain Modeling of Wildfire Spread and Suppression</h3>
+<p class="meta">Stochastic processes modeling</p>
+<p>I developed a Markov chain to model wildfire spread toward a residential community, estimating the probabilities of reaching different states and calculating the expected stopping time upon reaching the community. I optimized intervention decisions by using stationary distributions to compare the long-run costs of early versus late intervention.</p></div>
+<figure class="plot"><a class="chart" href="assets/images/projects/markov-wildfire.png" data-full aria-label="Enlarge the figure: Three transition matrices, one for each point where firefighters respond"><img src="assets/images/projects/markov-wildfire.png" alt="Three transition matrices, one for each point where firefighters respond" loading="lazy"></a><figcaption>Transition matrices for three response points</figcaption></figure>
+</article></div>
+<div class="stop"><article class="card">
+<div class="words"><p class="label">Regression</p>
+<h3>School Quality and Housing Prices</h3>
+<p class="meta">Personal project · multiple linear regression in R</p>
+<p>Does school quality contribute additional explanatory power beyond neighborhood characteristics? After diagnosis and remedies, such as assumption testing and transformations, my final model achieved an adjusted R² of over 92%. Using regression analysis, I built a model and used a partial F test to show that school quality contributes significantly to explaining housing prices.</p>
+<p class="links"><a href="https://github.com/TrietCao/school-quality-home-price-regression" target="_blank" rel="noopener">Code</a></p></div>
+<figure class="plot"><a class="chart" href="assets/images/projects/school-housing.png" data-full aria-label="Enlarge the figure: Four plots that check the housing price model"><img src="assets/images/projects/school-housing.png" alt="Four plots that check the housing price model" loading="lazy"></a><figcaption>Model diagnostics and the partial F test</figcaption></figure>
+</article></div>
+<div class="stop"><article class="card">
+<div class="words"><p class="label">Experimental Design</p>
+<h3>Suspicion in a Face-Name Matching Study</h3>
+<p class="meta">Original study and data by Zwebner et al. (2024)</p>
+<p>Study 4A of the paper used artificially aged faces, and many participants reported suspicion. I criticized this design and reanalyzed the authors’ data, using ANOVA and a randomized complete block design, to test whether that suspicion is associated with matching accuracy. Overall accuracy was not significantly different, but the advantage of natural faces was significantly smaller among participants who reported suspicion, by 7.06 percentage points.</p></div>
+</article></div>
+</div>
+</section>
+<section aria-labelledby="about"><h2 id="about">About</h2>
+<div class="prose">
+<p>Hi, my name is Triet Cao (Triet Minh Cao in legal documents). I am a senior in Mathematics and Statistics at Purdue University. I am interested in Causal Inference, focusing on methodology and solving contemporary problems. My main direction now is causal discovery in high-dimensional time series.</p>
+<p>I am seeking a graduate program opportunity where I can study causal inference and statistical methodology more deeply. I aspire to develop more effective statistical methods for causal effects in more complex data, such as geospatial, time-series, and high-dimensional data. Moreover, I love to carry out research to solve real-world problems, especially environmental or social problems.</p>
+<p><strong>Research interests:</strong> causal inference, causal discovery, network interference, geospatial analysis, spatial statistics, and machine learning.</p>
+<p><strong>Tools:</strong> R, Python, SQL, MATLAB, Fortran, scikit-learn, TensorFlow, NumPy, Pandas.</p>
+</div>
+</section>
+<section aria-labelledby="photos"><h2 id="photos">Photos</h2>
+<div class="album">
+<img src="assets/images/photos/seattle-pike-place.jpg" alt="Triet Cao at Pike Place, Seattle" loading="lazy">
+<img src="assets/images/photos/purdue-aerial.jpg" alt="Purdue campus under snow" loading="lazy">
+<img src="assets/images/photos/home-cat.jpg" alt="A tabby cat on a leather chair" loading="lazy">
+<img src="assets/images/photos/seattle-space-needle.jpg" alt="The Space Needle from below" loading="lazy">
+</div>
+</section>
+</main>
+</div>
+</div>
+<dialog id="full" aria-label="Full figure"><button type="button" id="full-close">Close</button><div class="scroll"><img alt=""></div></dialog>
+<script src="assets/js/figure.js"></script>
 </body>
 </html>

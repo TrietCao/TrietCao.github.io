@@ -1,0 +1,99 @@
+/* Colors and fonts */
+:root { --paper:#f6f1e5; --card:#fffcf4; --panel:#e7eadb; --figure:#eee5d4; --ink:#29382d; --text:#3c483d; --soft:#585f51; --line:#cbc4b1; --brick:#8a422c;
+  --serif:Cambria,Caladea,Georgia,serif; --sans:"Segoe UI","Open Sans",system-ui,sans-serif; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:20px; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--paper); color:var(--text); font:400 16px/1.6 var(--sans); }
+h1,h2,h3,.name { font-family:var(--serif); color:var(--ink); font-weight:700; }
+a { color:var(--brick); font-weight:600; text-underline-offset:3px; text-decoration-thickness:1px; }
+a:hover { text-decoration-thickness:2px; }
+:focus-visible { outline:3px solid var(--brick); outline-offset:3px; }
+img { display:block; max-width:100%; height:auto; }
+p { margin:0; }
+ul { margin:0; padding:0; list-style:none; }
+
+/* Page and side menu */
+.page { max-width:1270px; margin:0 auto; padding:22px 50px 70px; display:grid; grid-template-columns:158px minmax(0,1fr); column-gap:54px; }
+.menu { position:sticky; top:22px; align-self:start; padding:14px 15px 14px 0; border-right:1px solid var(--line); }
+.name { font-size:20px; margin-bottom:18px; }
+.name a { color:inherit; font-weight:inherit; text-decoration:none; }
+.menu li + li { border-top:1px solid var(--line); }
+.menu li a { display:block; padding:9px 0; color:var(--text); font-size:15px; text-decoration:none; }
+.menu li a:hover { color:var(--brick); text-decoration:underline; }
+.menu li a.cv { color:var(--brick); }
+
+/* Top of the page */
+.hero { display:grid; grid-template-columns:158px minmax(0,1fr); gap:0 50px; padding:22px 26px; background:var(--panel); border:1px solid #c9d0b9; border-radius:10px; }
+.portrait { grid-area:1 / 1 / 3 / 2; width:158px; }
+.portrait img { width:100%; aspect-ratio:8/9; object-fit:cover; object-position:50% 20%; border-radius:8px; }
+.who { grid-area:1 / 2; align-self:end; }
+.intro { grid-area:2 / 2; align-self:start; }
+.label { color:var(--brick); font-weight:700; font-size:14px; line-height:1.4; }
+h1 { margin:2px 0 8px; font-size:72px; line-height:1; letter-spacing:-.03em; }
+.lede { max-width:27em; font-size:20px; line-height:1.45; }
+.contact { display:flex; flex-wrap:wrap; gap:2px 20px; margin-top:10px; }
+.contact a { display:inline-block; padding:3px 0; }
+
+/* Research and projects */
+h2 { margin:34px 0 16px; font-size:35px; line-height:1.15; letter-spacing:-.015em; }
+.timeline { position:relative; padding-left:26px; }
+.stop { position:relative; }
+.stop + .stop { margin-top:44px; }
+.timeline::before { content:""; position:absolute; left:1px; top:0; bottom:0; width:2px; background:#a9b596; }
+.card { display:grid; grid-template-columns:minmax(0,1fr) 248px; column-gap:40px; }
+.stop::before { content:""; position:absolute; left:-31px; top:3px; width:12px; height:12px; border-radius:50%; background:#4c6248; border:2px solid var(--paper); }
+h3 { margin:3px 0 4px; font-size:23px; line-height:1.3; }
+.meta { margin-bottom:6px; color:var(--soft); font-size:15px; line-height:1.5; }
+.links { display:flex; flex-wrap:wrap; gap:0 20px; margin-top:6px; }
+.links a { display:inline-block; padding:3px 0; }
+figure { margin:0; }
+.photo { position:relative; min-height:186px; overflow:hidden; border-radius:8px; }
+.photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.photo img[src*="heat-conflict-poster"] { width:116.3%; max-width:none; height:116.3%; object-position:0 53%; }
+.chart { display:block; background:#fff; border-radius:4px; cursor:zoom-in; }
+.chart img { width:100%; max-height:248px; object-fit:contain; border-radius:4px; }
+figcaption { margin-top:8px; color:var(--soft); font-size:13px; line-height:1.4; }
+
+/* About and photos */
+.prose { max-width:720px; }
+.prose p + p { margin-top:14px; }
+.prose strong { color:var(--ink); }
+.album { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.album img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:8px; }
+
+/* Enlarged figure */
+dialog { width:min(1100px,96vw); max-width:none; max-height:94dvh; padding:12px; border:0; border-radius:8px; background:#fff; color:var(--ink); }
+dialog::backdrop { background:rgba(41,56,45,.8); }
+.scroll { overflow:auto; max-height:calc(94dvh - 80px); }
+.scroll img { width:100%; min-width:680px; }
+#full-close { display:block; min-height:44px; margin:0 0 8px auto; padding:0 16px; border:1px solid var(--line); border-radius:4px; background:#fff; color:var(--ink); font:600 15px var(--sans); cursor:pointer; }
+
+/* Phones and narrow windows */
+@media (max-width:860px) {
+  .page { display:block; padding:14px 16px 50px; }
+  .menu { position:static; padding:0 0 10px; border:0; }
+  .name { display:none; }
+  .menu ul { display:flex; flex-wrap:wrap; gap:0 20px; }
+  .menu li + li { border:0; }
+  .menu li a { padding:10px 0; font-size:16px; }
+  .hero { grid-template-columns:104px minmax(0,1fr); gap:12px 16px; padding:16px; }
+  .portrait { width:104px; }
+  h1 { font-size:42px; }
+  .lede { font-size:18px; }
+  .portrait { grid-area:1 / 1; }
+  .who { align-self:center; }
+  .intro { grid-area:2 / 1 / 3 / 3; }
+  .contact a, .links a { padding:7px 0; }
+  h2 { margin:32px 0 14px; font-size:30px; }
+  .timeline { padding-left:22px; }
+  .stop + .stop { margin-top:40px; }
+  .card { grid-template-columns:minmax(0,1fr); }
+  .stop::before { left:-27px; }
+  .card figure { margin-top:16px; }
+  .photo { min-height:0; aspect-ratio:4/3; }
+  .photo:has(img[src*="heat-conflict-poster"]) { aspect-ratio:1; }
+  .chart img { max-height:none; }
+  h3 { font-size:21px; }
+  .album { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }

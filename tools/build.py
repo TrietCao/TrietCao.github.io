@@ -2,10 +2,9 @@
 
     python tools/build.py
 
-Reads the content file next to this folder and writes index.html,
-pages/projects.html, pages/research.html and pages/blog.html, plus the link
-lists in assets/js/sidebar.js. Nothing else is touched — layout and colours
-live in assets/css/.
+Reads the content file next to this folder and writes index.html, plus small
+pages in pages/ that send the old addresses to the right part of index.html.
+Nothing else is touched. Layout and colors live in assets/css/site.css.
 
 content.docx is preferred; content.txt is used if there is no Word file.
 """
@@ -17,10 +16,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Keys recognised as "FIELD: value". Anything else is treated as body text.
-FIELDS = ("TITLE", "META", "IMAGE", "ALT", "LINKS", "TEXT", "LEDE", "PHOTO",
-          "HEADLINE", "TAGLINE", "HEADING", "KICKER", "KEYWORDS",
-          "NAME", "ROLE", "LOCATION", "EMAIL", "NAV",
-          "GITHUB", "LINKEDIN", "CV", "RESUME", "DESCRIPTION")
+FIELDS = ("NAME", "EMAIL", "GITHUB", "LINKEDIN", "NAV", "CV", "DESCRIPTION",
+          "KICKER", "TAGLINE", "TITLE", "META", "IMAGE", "ALT", "CAPTION",
+          "LINKS", "TEXT", "INTERESTS", "TOOLS", "PHOTO")
 
 KEY = re.compile(r"^([A-Z][A-Z ]*?):\s*(.*)$")
 
@@ -132,11 +130,6 @@ def fields_of(lines):
     return {k: v.strip() for k, v in out.items()}
 
 
-def rows_of(lines):
-    """'Label | value' lines."""
-    return [[c.strip() for c in l.split("|")] for l in lines if "|" in l]
-
-
 # ---------------------------------------------------------------- helpers
 
 def esc(text):
@@ -144,267 +137,172 @@ def esc(text):
     return re.sub(r"&(?!#?\w+;)", "&amp;", (text or "").strip())
 
 
-def paras(text, indent, cls=""):
-    c = f' class="{cls}"' if cls else ""
+def paras(text):
     chunks = [p.strip() for p in re.split(r"\n\s*\n", text or "") if p.strip()]
-    return "\n".join(f"{indent}<p{c}>{esc(p)}</p>" for p in chunks)
+    return "\n".join(f"<p>{esc(p)}</p>" for p in chunks)
 
 
-def linkify_mail(text):
-    # The trailing (?:\.[\w-]+)+ stops before a sentence-ending period.
-    return re.sub(r"([\w.+-]+@[\w-]+(?:\.[\w-]+)+)", r'<a href="mailto:\1">\1</a>', text)
+def link(label, url):
+    ext = ' target="_blank" rel="noopener"' if not url.startswith("mailto:") else ""
+    return f'<a href="{esc(url)}"{ext}>{esc(label)}</a>'
 
 
-PAGES = {
-    "home":     "index.html",
-    "projects": "pages/projects.html",
-    "research": "pages/research.html",
-    "blog":     "pages/blog.html",
-}
-
-
-def page_href(label):
-    """"Blog & Travel" -> "pages/blog.html". Keyed on the first word."""
-    return PAGES.get(label.split("&")[0].strip().lower())
-
-
-def links_html(spec, indent):
+def links_html(spec):
+    """"Code -> https://... | Paper -> https://..." -> a row of links"""
     items = []
-    for part in (spec or "").replace("→", "->").split("|"):
-        if "->" not in part:
-            continue
-        label, url = part.split("->", 1)
-        ext = ' target="_blank" rel="noopener"' if url.strip().startswith("http") else ""
-        items.append(f'{indent}  <a href="{url.strip()}"{ext}>{esc(label)}</a>')
-    if not items:
+    for part in (spec or "").replace("\u2192", "->").split("|"):
+        if "->" in part:
+            label, url = part.split("->", 1)
+            items.append(link(label, url.strip()))
+    return f'\n<p class="links">{" ".join(items)}</p>' if items else ""
+
+
+def figure_html(e, folder):
+    """A photo, or a chart when the entry has a CAPTION. Charts open larger."""
+    if not e.get("IMAGE"):
         return ""
-    return f'\n{indent}<p class="entry__links">\n' + "\n".join(items) + f"\n{indent}</p>"
+    src = f'assets/images/{folder}/{e["IMAGE"]}'
+    if not os.path.exists(os.path.join(ROOT, src.replace("/", os.sep))):
+        print(f"  ! image not found: {src}")
+    alt = esc(e.get("ALT", ""))
+    img = f'<img src="{src}" alt="{alt}" loading="lazy">'
+    if not e.get("CAPTION"):
+        return f'\n<figure class="photo">{img}</figure>'
+    return (f'\n<figure class="plot"><a class="chart" href="{src}" data-full'
+            f' aria-label="Enlarge the figure: {alt}">{img}</a>'
+            f'<figcaption>{esc(e["CAPTION"])}</figcaption></figure>')
 
 
-def entry_html(e, img_dir):
-    img = ""
-    if e.get("IMAGE"):
-        img = (f'\n        <div class="entry__media">'
-               f'\n          <img src="{img_dir}/{e["IMAGE"]}" alt="{esc(e.get("ALT", ""))}"'
-               f' onerror="this.parentNode.classList.add(\'is-empty\')">'
-               f"\n        </div>")
-    meta = f'\n          <p class="entry__meta">{esc(e["META"])}</p>' if e.get("META") else ""
-    body = paras(e.get("TEXT", ""), "          ", "entry__body")
-    return f"""      <article class="entry entry--media">{img}
-        <div class="entry__content">
-          <h3 class="entry__title">{esc(e.get("TITLE", ""))}</h3>{meta}
-{body}{links_html(e.get("LINKS"), "          ")}
-        </div>
-      </article>"""
+def entry_html(label, e, folder):
+    meta = f'\n<p class="meta">{esc(e["META"])}</p>' if e.get("META") else ""
+    return f"""<div class="stop"><article class="card">
+<div class="words"><p class="label">{esc(label)}</p>
+<h3>{esc(e.get("TITLE", ""))}</h3>{meta}
+{paras(e.get("TEXT", ""))}{links_html(e.get("LINKS"))}</div>{figure_html(e, folder)}
+</article></div>"""
 
 
-def section_html(name, inner):
-    """A section with the bar + heading block used across the site."""
-    return f"""      <section class="section">
-        <div class="section__header">
-          <span class="section__bar"></span>
-          <h2>{esc(name)}</h2>
-        </div>
+# ---------------------------------------------------------------- sections
+
+def section(name, inner):
+    key = name.lower()
+    return f"""<section aria-labelledby="{key}"><h2 id="{key}">{name}</h2>
 {inner}
-      </section>
-"""
+</section>"""
 
 
-def page(title, body, depth, extra_head="", body_class=""):
-    up = "../" if depth else ""
-    cls = f' class="{body_class}"' if body_class else ""
+def timeline(name, lines):
+    out = []
+    for label, sub_lines in split_subs(lines)[1]:
+        for e in entries_of(sub_lines)[1]:
+            out.append(entry_html(label, fields_of(e), name.lower()))
+    return section(name, '<div class="timeline">\n' + "\n".join(out) + "\n</div>")
+
+
+def about(lines):
+    f = fields_of(lines)
+    inner = paras(f.get("TEXT", ""))
+    for key, title in (("INTERESTS", "Research interests"), ("TOOLS", "Tools")):
+        if f.get(key):
+            inner += f"\n<p><strong>{title}:</strong> {esc(f[key])}</p>"
+    return section("About", f'<div class="prose">\n{inner}\n</div>')
+
+
+def photos(lines):
+    figs = []
+    for line in lines:
+        if line.strip().startswith("PHOTO:"):
+            name, _, alt = line.split(":", 1)[1].partition("|")
+            figs.append(f'<img src="assets/images/photos/{name.strip()}"'
+                        f' alt="{esc(alt)}" loading="lazy">')
+    return section("Photos", '<div class="album">\n' + "\n".join(figs) + "\n</div>")
+
+
+# ---------------------------------------------------------------- pages
+
+def build_index(blocks):
+    site, home = fields_of(blocks["SITE"]), fields_of(blocks["HOME"])
+    parts = {
+        "Research": lambda: timeline("Research", blocks["RESEARCH"]),
+        "Projects": lambda: timeline("Projects", blocks["PROJECTS"]),
+        "About":    lambda: about(blocks["ABOUT"]),
+        "Photos":   lambda: photos(blocks["PHOTOS"]),
+    }
+    order = [n.strip() for n in site.get("NAV", "").split("|") if n.strip()]
+    for n in [n for n in order if n not in parts]:
+        print(f"  ! NAV lists an unknown section: {n} (left out)")
+        order.remove(n)
+
+    name = esc(site.get("NAME", ""))
+    menu = [f'<li><a href="#{n.lower()}">{n}</a></li>' for n in order]
+    contact = [link(site["EMAIL"], "mailto:" + site["EMAIL"])]
+    if site.get("CV"):
+        if os.path.exists(os.path.join(ROOT, site["CV"])):
+            menu.append(f'<li><a class="cv" href="{site["CV"]}" target="_blank" rel="noopener">CV</a></li>')
+            contact.append(link("CV", site["CV"]))
+        else:
+            print(f"  ! CV not found next to index.html: {site['CV']} (link left out)")
+    contact += [link("GitHub", site["GITHUB"]), link("LinkedIn", site["LINKEDIN"])]
+
+    nl = "\n"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{esc(title)}</title>{extra_head}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{up}assets/css/base.css">
-  <!-- Theme — swap this one line for any file in assets/css/themes/ -->
-  <link rel="stylesheet" href="{up}assets/css/theme-midcentury.css">
+<meta charset="utf-8">
+<title>{name}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{esc(site.get("DESCRIPTION", ""))}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body{cls}>
-  <div class="layout">
-    <aside class="sidebar" id="sidebar"></aside>
-
-    <main class="main">
-{body}    </main>
-  </div>
-  <script src="{up}assets/js/sidebar.js"></script>
+<body>
+<div class="page">
+<nav class="menu" aria-label="Main">
+<p class="name"><a href="#top">{name}</a></p>
+<ul>
+{nl.join(menu)}
+</ul>
+</nav>
+<div class="content">
+<header class="hero" id="top">
+<p class="portrait"><img src="assets/images/portrait.jpg" alt="Portrait of {name}"></p>
+<div class="who">
+<p class="label">{esc(home.get("KICKER", ""))}</p>
+<h1>{name}</h1>
+</div>
+<div class="intro">
+<p class="lede">{esc(home.get("TAGLINE", ""))}</p>
+<ul class="contact">
+{nl.join(f"<li>{c}</li>" for c in contact)}
+</ul>
+</div>
+</header>
+<main>
+{nl.join(parts[n]() for n in order)}
+</main>
+</div>
+</div>
+<dialog id="full" aria-label="Full figure"><button type="button" id="full-close">Close</button><div class="scroll"><img alt=""></div></dialog>
+<script src="assets/js/figure.js"></script>
 </body>
 </html>
 """
 
 
-def header_html(f):
-    tagline = (f'\n        <p class="tagline">{esc(f["TAGLINE"])}</p>'
-               if f.get("TAGLINE") else "")
-    return f"""      <header class="page-header">
-        <h1>{esc(f.get("HEADING", ""))}</h1>{tagline}
-      </header>
-
+def build_redirect(target):
+    """Old addresses such as pages/research.html keep working."""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Triet Cao</title>
+<meta http-equiv="refresh" content="0; url=../index.html#{target}">
+<link rel="canonical" href="https://trietcao.github.io/">
+</head>
+<body><p>This page moved to <a href="../index.html#{target}">the homepage</a>.</p></body>
+</html>
 """
-
-
-# ---------------------------------------------------------------- pages
-
-def build_home(site, lines):
-    head, subs = split_subs(lines)
-    f = fields_of(head)
-    sections = []
-
-    for name, sub_lines in subs:
-        key = name.strip().lower()
-        if key == "toolkit":
-            inner = "\n".join(
-                f"""        <div class="skill-row">
-          <div class="skill-row__label">{esc(r[0])}</div>
-          <div class="skill-row__value">{esc(r[1])}</div>
-        </div>""" for r in rows_of(sub_lines) if len(r) > 1)
-        elif key == "explore":
-            cards = []
-            for r in rows_of(sub_lines):
-                if len(r) < 4:
-                    continue
-                kicker, title, desc, cta = r[0], r[1], r[2], r[3]
-                target = page_href(title) or "#"
-                cards.append(f"""          <a class="card" href="{target}">
-            <p class="card__kicker">{esc(kicker)}</p>
-            <h3 class="card__title">{esc(title)}</h3>
-            <p class="card__desc">{esc(desc)}</p>
-            <span class="card__cta">{esc(cta)}</span>
-          </a>""")
-            inner = '        <div class="card-grid">\n' + "\n".join(cards) + "\n        </div>"
-        else:
-            inner = paras(fields_of(sub_lines).get("TEXT", ""), "        ")
-
-        sections.append(section_html(name, inner))
-
-    keywords = ""
-    if f.get("KEYWORDS"):
-        items = "\n".join(f"            <li>{esc(k.strip())}</li>"
-                          for k in re.split(r"[·,]", f["KEYWORDS"]) if k.strip())
-        keywords = f'\n          <ul class="hero__keywords">\n{items}\n          </ul>'
-
-    kicker = f'\n          <p class="hero__kicker">{esc(f["KICKER"])}</p>' if f.get("KICKER") else ""
-    meta = []
-    if site.get("LOCATION"):
-        meta.append(f"            <p>{esc(site['LOCATION'])}</p>")
-    if site.get("EMAIL"):
-        meta.append(f'            <p><a href="mailto:{site["EMAIL"]}">{site["EMAIL"]}</a></p>')
-
-    body = f"""      <section class="hero">
-        <div>{kicker}
-          <h1>{esc(f.get("HEADLINE", ""))}</h1>
-          <p class="tagline">{esc(f.get("TAGLINE", ""))}</p>{keywords}
-          <div class="hero__meta">
-{chr(10).join(meta)}
-          </div>
-        </div>
-        <img src="assets/images/portrait.jpg" alt="Portrait of {esc(site.get("NAME", ""))}" class="hero__portrait">
-      </section>
-
-""" + "\n".join(sections)
-
-    head_extra = f'\n  <meta name="description" content="{esc(site.get("DESCRIPTION", ""))}">'
-    return page(f'{site.get("NAME", "")} — Statistics & Data Science @ Purdue',
-                body, 0, head_extra)
-
-
-def build_projects(site, lines):
-    head, subs = split_subs(lines)
-    f = fields_of(split_entries(head)[0])
-    out = []
-    for name, sub_lines in subs or [(None, head)]:
-        ents = entries_of(sub_lines)[1]
-        inner = "\n\n".join(entry_html(fields_of(e), "../assets/images/projects") for e in ents)
-        out.append(section_html(name, inner) if name
-                   else f'      <section class="section">\n{inner}\n      </section>\n')
-    return page(f'{f.get("HEADING", "Projects")} — {site.get("NAME", "")}',
-                header_html(f) + "\n".join(out), 1, body_class="projects-page")
-
-
-def build_research(site, lines):
-    head, subs = split_subs(lines)
-    f = fields_of(head)
-    out = []
-    for name, sub_lines in subs:
-        pre, ents = entries_of(sub_lines)
-        if ents:
-            inner = "\n\n".join(entry_html(fields_of(e), "../assets/images/research")
-                                for e in ents)
-        else:
-            inner = linkify_mail(paras(fields_of(pre).get("TEXT", ""), "        ", "coming-soon"))
-        out.append(section_html(name, inner))
-    return page(f'{f.get("HEADING", "Research")} — {site.get("NAME", "")}',
-                header_html(f) + "\n".join(out), 1)
-
-
-def build_blog(site, lines):
-    head, subs = split_subs(lines)
-    f = fields_of(head)
-    out = []
-    for name, sub_lines in subs:
-        lede = fields_of([l for l in sub_lines if not l.strip().startswith("PHOTO:")]).get("LEDE")
-        figs = []
-        for line in sub_lines:
-            if not line.strip().startswith("PHOTO:"):
-                continue
-            parts = [p.strip() for p in line.split(":", 1)[1].split("|")]
-            cap = parts[1] if len(parts) > 1 else ""
-            alt = parts[2] if len(parts) > 2 else cap
-            wide = " gallery__item--wide" if len(parts) > 3 and parts[3].lower() == "wide" else ""
-            figs.append(f"""          <figure class="gallery__item{wide}">
-            <img src="../assets/images/blog/{parts[0]}" alt="{esc(alt)}">
-            <figcaption>{esc(cap)}</figcaption>
-          </figure>""")
-        lede_html = f'        <p class="section__lede">{esc(lede)}</p>\n' if lede else ""
-        out.append(section_html(name, lede_html + '        <div class="gallery">\n'
-                                + chr(10).join(figs) + "\n        </div>"))
-    return page(f'{f.get("HEADING", "Blog")} — {site.get("NAME", "")}',
-                header_html(f) + "\n".join(out), 1)
-
-
-# ---------------------------------------------------------------- sidebar
-
-def build_sidebar(site):
-    path = os.path.join(ROOT, "assets", "js", "sidebar.js")
-    src = open(path, encoding="utf-8").read()
-
-    nav = []
-    for label in [n.strip() for n in site.get("NAV", "").split("|") if n.strip()]:
-        href = page_href(label)
-        if href:
-            nav.append(f'    {{ href: "{href}", label: "{esc(label)}" }}')
-        else:
-            print(f"  ! NAV lists an unknown page: {label} — left out")
-    if nav:
-        src = re.sub(r"  const navItems = \[.*?\n  \];",
-                     "  const navItems = [\n" + ",\n".join(nav) + "\n  ];",
-                     src, flags=re.S)
-
-    docs = []
-    for key, label in (("CV", "Download CV"), ("RESUME", "Download Resume")):
-        name = site.get(key)
-        if not name:
-            continue
-        if os.path.exists(os.path.join(ROOT, name)):
-            docs.append(f'    {{ href: "{name}", label: "{label}", icon: "↓" }}')
-        else:
-            print(f"  ! {key} not found at the top level: {name} — link left out")
-
-    src = re.sub(r"  const documents = \[.*?\n  \];",
-                 "  const documents = [\n" + ",\n".join(docs) + "\n  ];", src, flags=re.S)
-    src = re.sub(r'(\{ href: ")https://github\.com/[^"]*(")',
-                 r"\g<1>" + site.get("GITHUB", "") + r"\g<2>", src)
-    src = re.sub(r'(\{ href: ")https://www\.linkedin\.com/[^"]*(")',
-                 r"\g<1>" + site.get("LINKEDIN", "") + r"\g<2>", src)
-    src = re.sub(r'(sidebar__name">)[^<]*(<)', r"\g<1>" + site.get("NAME", "") + r"\g<2>", src)
-    src = re.sub(r'(sidebar__role">)[^<]*(<)', r"\g<1>" + esc(site.get("ROLE", "")) + r"\g<2>", src)
-    open(path, "w", encoding="utf-8", newline="\n").write(src)
 
 
 # ---------------------------------------------------------------- main
@@ -419,25 +317,23 @@ def main():
     print(f"  reading {os.path.basename(src)}")
 
     blocks = read_blocks(src)
-    missing = [b for b in ("SITE", "HOME", "PROJECTS", "RESEARCH", "BLOG") if b not in blocks]
+    missing = [b for b in ("SITE", "HOME", "RESEARCH", "PROJECTS", "ABOUT", "PHOTOS")
+               if b not in blocks]
     if missing:
-        sys.exit("content.txt is missing these blocks: " + ", ".join(missing))
+        sys.exit(f"{name} is missing these blocks: " + ", ".join(missing))
 
-    site = fields_of(blocks["SITE"])
     pages = {
-        "index.html":          build_home(site, blocks["HOME"]),
-        "pages/projects.html": build_projects(site, blocks["PROJECTS"]),
-        "pages/research.html": build_research(site, blocks["RESEARCH"]),
-        "pages/blog.html":     build_blog(site, blocks["BLOG"]),
+        "index.html":          build_index(blocks),
+        "pages/research.html": build_redirect("research"),
+        "pages/projects.html": build_redirect("projects"),
+        "pages/blog.html":     build_redirect("photos"),
     }
     for rel, html in pages.items():
         path = os.path.join(ROOT, rel.replace("/", os.sep))
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        open(path, "w", encoding="utf-8", newline="\n").write(html)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(html)
         print(f"  wrote {rel}")
-
-    build_sidebar(site)
-    print("  wrote assets/js/sidebar.js")
     print("Done.")
 
 

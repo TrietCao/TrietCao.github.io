@@ -27,6 +27,7 @@ assets/
   css/site.css        layout, colors and fonts
   js/figure.js        opens a project figure larger
   images/             portrait.jpg, research/, projects/, photos/
+papers/               papers the page links to
 pages/                small pages that send old links to index.html (generated)
 tools/build.py        content.docx -> HTML
 ```
